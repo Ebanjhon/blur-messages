@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Blur Messages Extension",
+  "version": "1.0",
+  "description": "Blur messages on supported domains with toggle.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Blur Messages"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.messenger.com/*",
+        "https://www.instagram.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}

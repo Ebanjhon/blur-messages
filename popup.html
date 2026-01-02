@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blur Messages</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 16px;
+    min-width: 220px;
+    background: #f9f9f9;
+    color: #333;
+  }
+  h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .service {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background 0.2s ease;
+  }
+  .service:hover { background: #f0f0f0; }
+  .service-info { display: flex; align-items: center; gap: 10px; }
+  .service-info svg { width: 24px; height: 24px; }
+
+  /* Toggle */
+  .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; transition: 0.2s; border-radius: 20px;
+  }
+  .slider::before {
+    position: absolute; content: ""; height: 16px; width: 16px;
+    left: 2px; bottom: 2px; background-color: white; transition: 0.2s; border-radius: 50%;
+  }
+  input:checked + .slider { background-color: #4CAF50; }
+  input:checked + .slider::before { transform: translateX(20px); }
+</style>
+</head>
+<body>
+<h2>Blur Messages</h2>
+
+<div class="service">
+  <div class="service-info">
+    <!-- Messenger Icon SVG -->
+    <svg viewBox="0 0 24 24" fill="#0084FF">
+      <path d="M12 2C6.48 2 2 6.07 2 11.25c0 2.98 1.5 5.63 3.88 7.48V22l3.34-1.84c.96.26 1.97.4 3.21.4 5.52 0 10-4.07 10-9.25S17.52 2 12 2zm-1.2 12.7l-3.13-3.32 6.04-3.26-2.91 3.45 3.13 3.32-6.13 0z"/>
+    </svg>
+    <span>Messenger</span>
+  </div>
+  <label class="switch">
+    <input type="checkbox" id="toggleMess">
+    <span class="slider"></span>
+  </label>
+</div>
+
+<div class="service">
+  <div class="service-info">
+    <!-- Instagram Icon SVG -->
+    <svg viewBox="0 0 24 24" fill="#E1306C">
+      <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm8.25 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm-4.25 1.75a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/>
+    </svg>
+    <span>Instagram</span>
+  </div>
+  <label class="switch">
+    <input type="checkbox" id="toggleInsta">
+    <span class="slider"></span>
+  </label>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
